@@ -1,0 +1,615 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Schedulix - Interactive CPU Scheduling Simulator">
+    <meta name="author" content="Schedulix Team">
+
+    <title>Schedulix | CPU Scheduling Simulator</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="shell">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">S</div>
+            <span class="brandname">SCHEDULIX</span>
+        </div>
+
+        <div class="navlabel">WORKSPACE</div>
+
+        <nav class="navigation">
+            <div class="nav active" data-target="overviewSection" role="button" tabindex="0">
+                <span>▦</span>
+                <b class="navtext">Overview</b>
+            </div>
+
+            <div class="nav" data-target="processSection" role="button" tabindex="0">
+                <span>◫</span>
+                <b class="navtext">Processes</b>
+            </div>
+
+            <div class="nav" data-target="simulationSection" role="button" tabindex="0">
+                <span>◷</span>
+                <b class="navtext">Simulation</b>
+            </div>
+
+            <div class="nav" data-target="analyticsSection" role="button" tabindex="0">
+                <span>▤</span>
+                <b class="navtext">Analytics</b>
+            </div>
+        </nav>
+
+        <div class="navlabel">LEARNING</div>
+
+        <nav class="navigation">
+            <div class="nav" data-target="algorithmsSection" role="button" tabindex="0">
+                <span>◇</span>
+                <b class="navtext">Algorithms</b>
+            </div>
+
+            <div class="nav" data-target="aboutSection" role="button" tabindex="0">
+                <span>ⓘ</span>
+                <b class="navtext">About project</b>
+            </div>
+        </nav>
+
+        <div class="sidefoot">
+            OPERATING SYSTEMS · CHAPTER 5
+            <br>
+            Interactive learning environment
+        </div>
+
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="main">
+
+        <!-- OVERVIEW -->
+        <header class="top" id="overviewSection">
+
+            <div>
+                <div class="eyebrow">OPERATING SYSTEMS / CHAPTER 05</div>
+
+                <h1>CPU Scheduling Simulator</h1>
+
+                <div class="sub">
+                    Visualize, simulate and compare CPU scheduling algorithms.
+                </div>
+            </div>
+
+            <div class="status">
+                <i class="dot"></i>
+                Simulation engine ready
+            </div>
+
+        </header>
+
+        <!-- STATISTICS -->
+        <section class="grid">
+
+            <div class="stat">
+                <div class="stathead">
+                    Total processes
+                    <span class="staticon">▦</span>
+                </div>
+                <strong id="sCount">3</strong>
+                <small>In current workload</small>
+            </div>
+
+            <div class="stat">
+                <div class="stathead">
+                    CPU utilization
+                    <span class="staticon">◉</span>
+                </div>
+                <strong id="sCpu">—</strong>
+                <small>Active CPU time</small>
+            </div>
+
+            <div class="stat">
+                <div class="stathead">
+                    Avg. waiting time
+                    <span class="staticon">◷</span>
+                </div>
+                <strong id="sWait">—</strong>
+                <small>Time units</small>
+            </div>
+
+            <div class="stat">
+                <div class="stathead">
+                    Context switches
+                    <span class="staticon">⇄</span>
+                </div>
+                <strong id="sSwitch">—</strong>
+                <small>During execution</small>
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD LAYOUT -->
+        <div class="layout">
+
+            <div class="left-column">
+
+                <!-- PROCESS CONFIGURATION -->
+                <section class="panel" id="processSection">
+
+                    <div class="panelhead">
+                        <div>
+                            <h2>Process configuration</h2>
+                            <p>Define the workload to be scheduled by the CPU.</p>
+                        </div>
+
+                        <span class="pill" id="processBadge">3 PROCESSES</span>
+                    </div>
+
+                    <div class="fields">
+
+                        <div class="field">
+                            <label for="pid">Process ID</label>
+                            <input id="pid" type="text" value="P4" maxlength="8">
+                        </div>
+
+                        <div class="field">
+                            <label for="arrival">Arrival time</label>
+                            <input id="arrival" type="number" min="0" value="0">
+                        </div>
+
+                        <div class="field">
+                            <label for="burst">Burst time</label>
+                            <input id="burst" type="number" min="1" value="5">
+                        </div>
+
+                        <div class="field">
+                            <label for="priority">Priority</label>
+                            <input id="priority" type="number" min="1" value="2">
+                        </div>
+
+                    </div>
+
+                    <div class="actions">
+                        <button id="addBtn">＋ Add process</button>
+                        <button class="secondary" id="sampleBtn">Load lecture example</button>
+                        <button class="secondary" id="clearBtn">Clear all</button>
+                    </div>
+
+                    <div class="tablewrap process-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Process</th>
+                                    <th>Arrival</th>
+                                    <th>Burst</th>
+                                    <th>Priority</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="processRows"></tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+                <!-- EXECUTION TIMELINE -->
+                <section class="panel" id="timelineSection">
+
+                    <div class="panelhead">
+                        <div>
+                            <h2>Execution timeline</h2>
+                            <p>Gantt chart · each block represents a CPU execution interval.</p>
+                        </div>
+
+                        <span class="pill" id="algoBadge">ROUND ROBIN</span>
+                    </div>
+
+                    <div id="ganttArea">
+                        <div class="empty">
+                            Run a simulation to generate the Gantt chart.
+                        </div>
+                    </div>
+
+                    <div class="legend" id="ganttLegend"></div>
+
+                </section>
+
+                <!-- PROCESS PERFORMANCE -->
+                <section class="panel" id="metricsSection">
+
+                    <div class="panelhead">
+                        <div>
+                            <h2>Process performance</h2>
+                            <p>Calculated metrics for every process.</p>
+                        </div>
+                    </div>
+
+                    <div class="tablewrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Process</th>
+                                    <th>Completion</th>
+                                    <th>Turnaround</th>
+                                    <th>Waiting</th>
+                                    <th>Response</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="metricsRows">
+                                <tr>
+                                    <td colspan="5" class="empty-cell">
+                                        No simulation results yet.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </section>
+
+            </div>
+
+            <div class="right-column">
+
+                <!-- SCHEDULING ALGORITHMS -->
+                <section class="panel" id="simulationSection">
+
+                    <div class="panelhead">
+                        <div>
+                            <h2>Scheduling algorithm</h2>
+                            <p>Select the policy used to allocate the CPU.</p>
+                        </div>
+                    </div>
+
+                    <div class="algorithm" id="algorithms">
+
+                        <button class="alg" data-alg="fcfs">
+                            <b>01 · FCFS</b>
+                            First-Come, First-Served
+                        </button>
+
+                        <button class="alg" data-alg="sjf">
+                            <b>02 · SJF</b>
+                            Shortest Job First
+                        </button>
+
+                        <button class="alg" data-alg="srtf">
+                            <b>03 · SRTF</b>
+                            Shortest Remaining Time
+                        </button>
+
+                        <button class="alg selected" data-alg="rr">
+                            <b>04 · Round Robin</b>
+                            Time-slice scheduling
+                        </button>
+
+                        <button class="alg" data-alg="priority">
+                            <b>05 · Priority</b>
+                            Non-preemptive
+                        </button>
+
+                        <button class="alg" data-alg="ppriority">
+                            <b>06 · Preemptive Priority</b>
+                            Priority interruption
+                        </button>
+
+                        <button class="alg" data-alg="prr">
+                            <b>07 · Priority + RR</b>
+                            Round Robin by priority
+                        </button>
+
+                    </div>
+
+                    <div class="fields simulation-fields">
+
+                        <div class="field">
+                            <label for="quantum">Time quantum (q)</label>
+                            <input id="quantum" type="number" min="1" value="2">
+                        </div>
+
+                        <div class="field">
+                            <label for="priorityRule">Priority rule</label>
+                            <select id="priorityRule" disabled>
+                                <option>Smaller number = higher</option>
+                            </select>
+                        </div>
+
+                    </div>
+
+                    <!-- PRIORITY AGING -->
+                    <div class="aging-settings">
+
+                        <label class="aging-toggle">
+                            <input type="checkbox" id="agingEnabled" checked>
+                            Enable Priority Aging
+                        </label>
+
+                        <div class="field">
+                            <label for="agingInterval">Aging interval (time units)</label>
+                            <input id="agingInterval" type="number" min="1" value="5">
+                        </div>
+
+                        <div class="field">
+                            <label for="agingStep">Priority improvement per interval</label>
+                            <input id="agingStep" type="number" min="1" value="1">
+                        </div>
+
+                    </div>
+
+                    <div class="note" id="agingSettingsNote">
+                        Aging is applied to Priority and Preemptive Priority.
+                        Every configured waiting interval improves a process
+                        priority by the selected number of levels.
+                    </div>
+
+                    <div class="actions simulation-actions">
+                        <button id="runBtn" class="run-button">▶ Run simulation</button>
+                        <button class="secondary" id="compareBtn">Compare all</button>
+                    </div>
+
+                    <div class="note">
+                        Tip: A very large quantum makes Round Robin behave like FCFS.
+                        A very small quantum increases context-switch overhead.
+                    </div>
+
+                </section>
+
+                <!-- ANALYTICS -->
+                <section class="panel" id="analyticsSection">
+
+                    <div class="panelhead">
+                        <div>
+                            <h2>Performance summary</h2>
+                            <p>Average metrics for the selected algorithm.</p>
+                        </div>
+                    </div>
+
+                    <div class="metricgrid">
+
+                        <div class="metric">
+                            <span>WAITING TIME</span>
+                            <strong id="mWait">—</strong>
+                        </div>
+
+                        <div class="metric">
+                            <span>TURNAROUND TIME</span>
+                            <strong id="mTat">—</strong>
+                        </div>
+
+                        <div class="metric">
+                            <span>RESPONSE TIME</span>
+                            <strong id="mResp">—</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="note" id="insight">
+                        Choose an algorithm and run the simulation to view its performance insight.
+                    </div>
+
+                    <div class="section-spacer"></div>
+
+                    <div class="panelhead">
+                        <div>
+                            <h2>Algorithm comparison</h2>
+                            <p>Average waiting time across scheduling policies.</p>
+                        </div>
+                    </div>
+
+                    <div id="compareArea" class="empty">
+                        Click “Compare all” to evaluate the same workload.
+                    </div>
+
+                </section>
+
+                <!-- STARVATION AND AGING -->
+                <section class="panel">
+
+                    <div class="panelhead">
+                        <div>
+                            <h2>Starvation & Aging</h2>
+                            <p>Understand priority scheduling fairness.</p>
+                        </div>
+
+                        <span class="aging-status" id="agingBadge">AGING ON</span>
+                    </div>
+
+                    <p class="explanation">
+                        Starvation occurs when a low-priority process waits for
+                        a very long time. Aging gradually improves its priority
+                        the longer it waits.
+                    </p>
+
+                    <div class="actions">
+                        <button class="secondary" id="agingBtn">Show aging concept</button>
+                    </div>
+
+                    <div id="agingResult" class="note hidden"></div>
+
+                </section>
+
+            </div>
+
+        </div>
+
+        <!-- ALGORITHMS EDUCATION -->
+        <section class="panel information-section" id="algorithmsSection">
+
+            <div class="panelhead">
+                <div>
+                    <h2>Scheduling Algorithms</h2>
+                    <p>Learn how each CPU scheduling algorithm works.</p>
+                </div>
+
+                <span class="pill">7 ALGORITHMS</span>
+            </div>
+
+            <p class="page-intro">
+                CPU scheduling decides which ready process gets access to the CPU.
+                Each algorithm follows a different selection rule.
+            </p>
+
+            <div class="info-grid">
+
+                <article class="info-card">
+                    <div class="number">01 · FCFS</div>
+                    <h3>First-Come, First-Served</h3>
+                    <p>
+                        Processes execute in the order they arrive.
+                        It is simple and non-preemptive, but a long process
+                        can make shorter processes wait.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="number">02 · SJF</div>
+                    <h3>Shortest Job First</h3>
+                    <p>
+                        The process with the shortest CPU burst is selected next.
+                        It is non-preemptive and can reduce average waiting time.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="number">03 · SRTF</div>
+                    <h3>Shortest Remaining Time First</h3>
+                    <p>
+                        This is the preemptive version of SJF.
+                        A newly arrived process can interrupt the running process
+                        if it has a shorter remaining time.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="number">04 · RR</div>
+                    <h3>Round Robin</h3>
+                    <p>
+                        Each ready process receives a fixed time quantum.
+                        If it does not finish, it returns to the ready queue.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="number">05 · PRIORITY</div>
+                    <h3>Priority Scheduling</h3>
+                    <p>
+                        The process with the highest priority is selected first.
+                        In this simulator, a smaller priority number means
+                        a higher priority.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="number">06 · PREEMPTIVE PRIORITY</div>
+                    <h3>Preemptive Priority</h3>
+                    <p>
+                        A running process can be interrupted when a
+                        higher-priority process arrives and becomes ready.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="number">07 · PRIORITY + RR</div>
+                    <h3>Priority with Round Robin</h3>
+                    <p>
+                        Priority determines which group runs first.
+                        Processes with the same priority share the CPU
+                        using Round Robin time slices.
+                    </p>
+                </article>
+
+            </div>
+
+            <div class="note">
+                Remember: Arrival Time is when a process enters the ready queue.
+                Burst Time is the CPU time it needs.
+                Waiting Time is the total time spent waiting in the ready queue.
+            </div>
+
+        </section>
+
+        <!-- ABOUT PROJECT -->
+        <section class="panel information-section" id="aboutSection">
+
+            <div class="panelhead">
+                <div>
+                    <h2>About Schedulix</h2>
+                    <p>CPU Scheduling Simulator · Operating Systems · Chapter 05</p>
+                </div>
+
+                <span class="pill">PROJECT OVERVIEW</span>
+            </div>
+
+            <div class="info-grid">
+
+                <article class="info-card">
+                    <div class="number">PROJECT PURPOSE</div>
+                    <h3>What is Schedulix?</h3>
+                    <p>
+                        Schedulix is an interactive educational simulator
+                        designed to demonstrate how an operating system
+                        schedules processes and allocates CPU time.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="number">CORE OBJECTIVE</div>
+                    <h3>Why was it developed?</h3>
+                    <p>
+                        The project helps students understand scheduling
+                        policies by entering processes, running simulations,
+                        and observing execution timelines and performance metrics.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="number">VISUALIZATION</div>
+                    <h3>Gantt Chart</h3>
+                    <p>
+                        The simulator displays the order and duration of
+                        process execution through a Gantt chart, making
+                        scheduling behavior easier to understand.
+                    </p>
+                </article>
+
+                <article class="info-card">
+                    <div class="number">EVALUATION</div>
+                    <h3>Performance Analysis</h3>
+                    <p>
+                        It calculates Completion Time, Turnaround Time,
+                        Waiting Time, Response Time, CPU Utilization,
+                        and Context Switches.
+                    </p>
+                </article>
+
+            </div>
+
+            <div class="note">
+                Schedulix is an educational project created to support
+                learning and comparison of CPU scheduling algorithms.
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="footer">
+            SCHEDULIX · CPU SCHEDULING SIMULATOR · EDUCATIONAL PROJECT
+        </footer>
+
+    </main>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
